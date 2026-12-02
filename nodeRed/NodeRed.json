@@ -1,0 +1,852 @@
+[
+    {
+        "id": "c0eafcf67d137b06",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "85de2edc709ac43f",
+        "type": "group",
+        "z": "c0eafcf67d137b06",
+        "name": "Heartrate Sensor",
+        "style": {
+            "stroke": "#777777",
+            "label": true,
+            "color": "#ff0000",
+            "fill": "#dbcbe7",
+            "fill-opacity": "0.69"
+        },
+        "nodes": [
+            "b8a70a692844020f",
+            "43d325efa5ad9a28",
+            "e4ecb43d66c8077b"
+        ],
+        "x": 14,
+        "y": 19,
+        "w": 472,
+        "h": 162
+    },
+    {
+        "id": "0a915fcd34b338e6",
+        "type": "group",
+        "z": "c0eafcf67d137b06",
+        "name": "Microphone",
+        "style": {
+            "label": true,
+            "color": "#0070c0",
+            "fill": "#bfdbef"
+        },
+        "nodes": [
+            "5744074a5cb661b4",
+            "dda4791d27154f6f",
+            "39db710234db1eff"
+        ],
+        "x": 14,
+        "y": 199,
+        "w": 412,
+        "h": 122
+    },
+    {
+        "id": "4567047f54efc1b7",
+        "type": "group",
+        "z": "c0eafcf67d137b06",
+        "name": "Display",
+        "style": {
+            "stroke": "#7f7f7f",
+            "label": true,
+            "color": "#001f60",
+            "fill": "#ffffbf"
+        },
+        "nodes": [
+            "3dda2b989eebefc5",
+            "eaab14f1cdb0e3cf",
+            "994e4da41ab9bf18",
+            "6d30b3d427142986",
+            "3f7b7089c6c80569",
+            "c577b103094e880e",
+            "00fae4929d0441e1"
+        ],
+        "x": 494,
+        "y": 59,
+        "w": 692,
+        "h": 202
+    },
+    {
+        "id": "8f7486d7e4422601",
+        "type": "group",
+        "z": "c0eafcf67d137b06",
+        "name": "OLED",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "31516ec593eda8f3",
+            "6f9864149c8be904",
+            "3f7cb9d79451ef34",
+            "87eca11c73c6c8c6"
+        ],
+        "x": 14,
+        "y": 339,
+        "w": 552,
+        "h": 202
+    },
+    {
+        "id": "bac38670a970cdc2",
+        "type": "group",
+        "z": "c0eafcf67d137b06",
+        "name": "BUZZER",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "778a7fa72d7b51cd",
+            "3a45965a3e23238a",
+            "97fe8b0feb65a11b",
+            "5d555ec8e31e2f56"
+        ],
+        "x": 594,
+        "y": 339,
+        "w": 572,
+        "h": 202
+    },
+    {
+        "id": "b8a70a692844020f",
+        "type": "mqtt in",
+        "z": "c0eafcf67d137b06",
+        "g": "85de2edc709ac43f",
+        "name": "",
+        "topic": "b6710504247/HR",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c6875e1a1e66e4a4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "43d325efa5ad9a28",
+                "e4ecb43d66c8077b"
+            ]
+        ]
+    },
+    {
+        "id": "5744074a5cb661b4",
+        "type": "mqtt in",
+        "z": "c0eafcf67d137b06",
+        "g": "0a915fcd34b338e6",
+        "name": "",
+        "topic": "b6710504247/MIC",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c6875e1a1e66e4a4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "dda4791d27154f6f",
+                "39db710234db1eff"
+            ]
+        ]
+    },
+    {
+        "id": "3dda2b989eebefc5",
+        "type": "mqtt in",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "",
+        "topic": "b6710504247/HR",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c6875e1a1e66e4a4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 600,
+        "y": 180,
+        "wires": [
+            [
+                "eaab14f1cdb0e3cf"
+            ]
+        ]
+    },
+    {
+        "id": "eaab14f1cdb0e3cf",
+        "type": "switch",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "Route",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "10000",
+                "vt": "str"
+            },
+            {
+                "t": "btwn",
+                "v": "10000",
+                "vt": "num",
+                "v2": "30000",
+                "v2t": "num"
+            },
+            {
+                "t": "btwn",
+                "v": "30000",
+                "vt": "num",
+                "v2": "32000",
+                "v2t": "num"
+            },
+            {
+                "t": "gte",
+                "v": "32000",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 790,
+        "y": 160,
+        "wires": [
+            [
+                "00fae4929d0441e1"
+            ],
+            [
+                "6d30b3d427142986"
+            ],
+            [
+                "3f7b7089c6c80569"
+            ],
+            [
+                "c577b103094e880e"
+            ]
+        ]
+    },
+    {
+        "id": "994e4da41ab9bf18",
+        "type": "ui_text",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "group": "3326366e82f0f1b4",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Status",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "className": "",
+        "style": true,
+        "font": "",
+        "fontSize": "50",
+        "color": "#000000",
+        "x": 1110,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "6d30b3d427142986",
+        "type": "change",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "happy",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Happy",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 930,
+        "y": 140,
+        "wires": [
+            [
+                "994e4da41ab9bf18"
+            ]
+        ]
+    },
+    {
+        "id": "3f7b7089c6c80569",
+        "type": "change",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "Normal",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Normal",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 180,
+        "wires": [
+            [
+                "994e4da41ab9bf18"
+            ]
+        ]
+    },
+    {
+        "id": "c577b103094e880e",
+        "type": "change",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "Scared",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Scared",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 220,
+        "wires": [
+            [
+                "994e4da41ab9bf18"
+            ]
+        ]
+    },
+    {
+        "id": "43d325efa5ad9a28",
+        "type": "ui_chart",
+        "z": "c0eafcf67d137b06",
+        "g": "85de2edc709ac43f",
+        "name": "HR(RedValue)",
+        "group": "baf89e60905e567f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "HR(RedValue)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": true,
+        "ymin": "27000",
+        "ymax": "35000",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#d42525",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d42525",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 380,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dda4791d27154f6f",
+        "type": "ui_chart",
+        "z": "c0eafcf67d137b06",
+        "g": "0a915fcd34b338e6",
+        "name": "MIC",
+        "group": "b3355151a0c28576",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "SoundValue",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": true,
+        "ymin": "120",
+        "ymax": "200",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 350,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "31516ec593eda8f3",
+        "type": "ui_switch",
+        "z": "c0eafcf67d137b06",
+        "g": "8f7486d7e4422601",
+        "name": "",
+        "label": "Turn on/off oled",
+        "tooltip": "",
+        "group": "bf19a05e777540ae",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "1",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 120,
+        "y": 500,
+        "wires": [
+            [
+                "87eca11c73c6c8c6"
+            ]
+        ]
+    },
+    {
+        "id": "6f9864149c8be904",
+        "type": "inject",
+        "z": "c0eafcf67d137b06",
+        "g": "8f7486d7e4422601",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 150,
+        "y": 380,
+        "wires": [
+            [
+                "87eca11c73c6c8c6"
+            ]
+        ]
+    },
+    {
+        "id": "3f7cb9d79451ef34",
+        "type": "inject",
+        "z": "c0eafcf67d137b06",
+        "g": "8f7486d7e4422601",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "str",
+        "x": 150,
+        "y": 440,
+        "wires": [
+            [
+                "87eca11c73c6c8c6"
+            ]
+        ]
+    },
+    {
+        "id": "87eca11c73c6c8c6",
+        "type": "mqtt out",
+        "z": "c0eafcf67d137b06",
+        "g": "8f7486d7e4422601",
+        "name": "",
+        "topic": "b6710504247/OLED",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c6875e1a1e66e4a4",
+        "x": 440,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "778a7fa72d7b51cd",
+        "type": "mqtt out",
+        "z": "c0eafcf67d137b06",
+        "g": "bac38670a970cdc2",
+        "name": "",
+        "topic": "b6710504247/BUZZER",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c6875e1a1e66e4a4",
+        "x": 1030,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "3a45965a3e23238a",
+        "type": "inject",
+        "z": "c0eafcf67d137b06",
+        "g": "bac38670a970cdc2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 730,
+        "y": 380,
+        "wires": [
+            [
+                "778a7fa72d7b51cd"
+            ]
+        ]
+    },
+    {
+        "id": "97fe8b0feb65a11b",
+        "type": "inject",
+        "z": "c0eafcf67d137b06",
+        "g": "bac38670a970cdc2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "str",
+        "x": 730,
+        "y": 440,
+        "wires": [
+            [
+                "778a7fa72d7b51cd"
+            ]
+        ]
+    },
+    {
+        "id": "5d555ec8e31e2f56",
+        "type": "ui_switch",
+        "z": "c0eafcf67d137b06",
+        "g": "bac38670a970cdc2",
+        "name": "",
+        "label": "Turn on/off buzzer",
+        "tooltip": "",
+        "group": "bf19a05e777540ae",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "1",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 710,
+        "y": 500,
+        "wires": [
+            [
+                "778a7fa72d7b51cd"
+            ]
+        ]
+    },
+    {
+        "id": "39db710234db1eff",
+        "type": "ui_gauge",
+        "z": "c0eafcf67d137b06",
+        "g": "0a915fcd34b338e6",
+        "name": "dB",
+        "group": "b3355151a0c28576",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "SoundValue",
+        "label": "SoundValue",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "250",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 350,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "e4ecb43d66c8077b",
+        "type": "ui_gauge",
+        "z": "c0eafcf67d137b06",
+        "g": "85de2edc709ac43f",
+        "name": "RedValue",
+        "group": "baf89e60905e567f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "RedValue",
+        "label": "RedValue",
+        "format": "{{value}}",
+        "min": "25000",
+        "max": "35000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30000",
+        "seg2": "32000",
+        "diff": false,
+        "className": "",
+        "x": 360,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "00fae4929d0441e1",
+        "type": "change",
+        "z": "c0eafcf67d137b06",
+        "g": "4567047f54efc1b7",
+        "name": "No Finger",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "No Finger",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 100,
+        "wires": [
+            [
+                "994e4da41ab9bf18"
+            ]
+        ]
+    },
+    {
+        "id": "3905cc224d3c4f9c",
+        "type": "ui_spacer",
+        "z": "c0eafcf67d137b06",
+        "name": "spacer",
+        "group": "e4d30a86cc9541d5",
+        "order": 2,
+        "width": 8,
+        "height": 1
+    },
+    {
+        "id": "c6875e1a1e66e4a4",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "iot.cpe.ku.ac.th",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3326366e82f0f1b4",
+        "type": "ui_group",
+        "name": "Status",
+        "tab": "1dee10f6d9aef2d3",
+        "order": 6,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "baf89e60905e567f",
+        "type": "ui_group",
+        "name": "HR Sensor",
+        "tab": "1dee10f6d9aef2d3",
+        "order": 3,
+        "disp": true,
+        "width": "9",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b3355151a0c28576",
+        "type": "ui_group",
+        "name": "MIC",
+        "tab": "1dee10f6d9aef2d3",
+        "order": 2,
+        "disp": true,
+        "width": "9",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "bf19a05e777540ae",
+        "type": "ui_group",
+        "name": "Control",
+        "tab": "1dee10f6d9aef2d3",
+        "order": 5,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e4d30a86cc9541d5",
+        "type": "ui_group",
+        "d": true,
+        "name": "Board-reciever",
+        "tab": "1dee10f6d9aef2d3",
+        "order": 1,
+        "disp": true,
+        "width": 8,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1dee10f6d9aef2d3",
+        "type": "ui_tab",
+        "name": "Maikread",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]

@@ -1,0 +1,6 @@
+WIFI_SSID    = "your-wifi-name"
+WIFI_PASS    = "your-wifi-password"
+MQTT_BROKER  = "broker.example.com"
+MQTT_USER    = "mqtt-username"
+MQTT_PASS    = "mqtt-password"
+TOPIC_PREFIX = "gamer"
